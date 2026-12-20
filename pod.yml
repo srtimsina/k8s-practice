@@ -6,5 +6,5 @@ spec:
   containers:
     - name: mynginxcontainer
       image: nginx:latest
-      Ports:
+      ports:
        - containerPort: 80 
