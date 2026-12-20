@@ -1,21 +1,24 @@
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
-  - name: MyAppReplicaSet
-    lables:
-      tier: frontend
-      app: development-app
+  name: my-app-replicaset
+  labels:
+    tier: frontend
+    app: development-app
 spec:
   replicas: 3
   selector:
-    matchLabels: 
+    matchLabels:
       tier: frontend
   template:
     metadata:
-    name: mypod
-      spec:
-        containers:
-          - name: mynginxcontainer
-            image: nginx:latest
-            ports:
+      name: mypod
+      labels:
+        tier: frontend
+        app: development-app
+    spec:
+      containers:
+        - name: mynginxcontainer
+          image: nginx:latest
+          ports:
             - containerPort: 80 
