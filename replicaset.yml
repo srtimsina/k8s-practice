@@ -6,7 +6,7 @@ metadata:
     tier: frontend
     app: development-app
 spec:
-  replicas: 3
+  replicas: 5
   selector:
     matchLabels:
       tier: frontend
