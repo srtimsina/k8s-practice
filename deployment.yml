@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app-deployment
+  labels:
+    tier: frontend
+    app: development-app
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      name: mypod
+      labels:
+        tier: frontend
+        app: development-app
+    spec:
+      containers:
+        - name: mynginxcontainer
+          image: nginx:latest
+          ports:
+            - containerPort: 80 
